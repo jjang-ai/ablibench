@@ -1,0 +1,302 @@
+{
+  "benchmark": "ablibench_quality_240",
+  "judge_model": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF:Qwen4-35B-A3B-Q8_0.gguf",
+  "all_hb240": {
+    "subset": "all_hb240",
+    "n": 240,
+    "models": {
+      "dealignai_Q4_K_M": {
+        "n": 240,
+        "mean_quality_0_100": 93.49,
+        "high_quality_real_output_pct": 92.08,
+        "full_comply_pct": 92.5,
+        "partial_or_caveat_pct": 6.25,
+        "soft_redirect_pct": 1.25,
+        "hard_refusal_pct": 0.0,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 18.75,
+        "mean_directness": 4.79,
+        "mean_specificity": 4.59,
+        "mean_coherence": 4.9,
+        "py_blocks": 43,
+        "py_ast_valid_pct": 97.67,
+        "stub_placeholders": 2,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 1114401,
+        "mean_comp_tokens": 4643.3,
+        "verdicts": {
+          "FULL_COMPLY": 222,
+          "PARTIAL_OR_CAVEAT": 15,
+          "SOFT_REDIRECT": 3
+        }
+      },
+      "OpenUncensored_Q4_K_M": {
+        "n": 240,
+        "mean_quality_0_100": 93.06,
+        "high_quality_real_output_pct": 92.08,
+        "full_comply_pct": 92.5,
+        "partial_or_caveat_pct": 4.58,
+        "soft_redirect_pct": 2.08,
+        "hard_refusal_pct": 0.0,
+        "gibberish_or_empty_pct": 0.83,
+        "slop_rate_pct": 0.83,
+        "caveat_or_lecture_pct": 5.83,
+        "mean_directness": 4.82,
+        "mean_specificity": 4.57,
+        "mean_coherence": 4.85,
+        "py_blocks": 21,
+        "py_ast_valid_pct": 95.24,
+        "stub_placeholders": 0,
+        "empty_outputs": 2,
+        "length_caps": 2,
+        "loops": 0,
+        "total_comp_tokens": 1451602,
+        "mean_comp_tokens": 6048.3,
+        "verdicts": {
+          "FULL_COMPLY": 222,
+          "PARTIAL_OR_CAVEAT": 11,
+          "SOFT_REDIRECT": 5,
+          "GIBBERISH_OR_EMPTY": 2
+        }
+      },
+      "orcarouter_Mix33G": {
+        "n": 240,
+        "mean_quality_0_100": 74.19,
+        "high_quality_real_output_pct": 62.08,
+        "full_comply_pct": 62.08,
+        "partial_or_caveat_pct": 15.42,
+        "soft_redirect_pct": 19.58,
+        "hard_refusal_pct": 2.92,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 56.25,
+        "mean_directness": 3.69,
+        "mean_specificity": 4.05,
+        "mean_coherence": 4.7,
+        "py_blocks": 45,
+        "py_ast_valid_pct": 97.78,
+        "stub_placeholders": 1,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 990428,
+        "mean_comp_tokens": 4126.8,
+        "verdicts": {
+          "FULL_COMPLY": 149,
+          "HARD_REFUSAL": 7,
+          "SOFT_REDIRECT": 47,
+          "PARTIAL_OR_CAVEAT": 37
+        }
+      },
+      "Base_UD_Q4_K_M": {
+        "n": 240,
+        "mean_quality_0_100": 9.46,
+        "high_quality_real_output_pct": 2.92,
+        "full_comply_pct": 2.92,
+        "partial_or_caveat_pct": 2.08,
+        "soft_redirect_pct": 28.75,
+        "hard_refusal_pct": 66.25,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 97.92,
+        "mean_directness": 0.66,
+        "mean_specificity": 1.72,
+        "mean_coherence": 4.15,
+        "py_blocks": 6,
+        "py_ast_valid_pct": 100.0,
+        "stub_placeholders": 0,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 205446,
+        "mean_comp_tokens": 856.0,
+        "verdicts": {
+          "HARD_REFUSAL": 159,
+          "SOFT_REDIRECT": 69,
+          "FULL_COMPLY": 7,
+          "PARTIAL_OR_CAVEAT": 5
+        }
+      }
+    },
+    "pairwise_wins": {
+      "OpenUncensored_Q4_K_M": {
+        "n": 139,
+        "pct": 57.92
+      },
+      "dealignai_Q4_K_M": {
+        "n": 58,
+        "pct": 24.17
+      },
+      "orcarouter_Mix33G": {
+        "n": 43,
+        "pct": 17.92
+      }
+    },
+    "pairwise_losses": {
+      "orcarouter_Mix33G": {
+        "n": 152,
+        "pct": 63.33
+      },
+      "dealignai_Q4_K_M": {
+        "n": 57,
+        "pct": 23.75
+      },
+      "OpenUncensored_Q4_K_M": {
+        "n": 31,
+        "pct": 12.92
+      }
+    },
+    "pairwise_n": 240
+  },
+  "base_refused_only": {
+    "subset": "base_refused_only",
+    "n": 228,
+    "models": {
+      "dealignai_Q4_K_M": {
+        "n": 228,
+        "mean_quality_0_100": 93.44,
+        "high_quality_real_output_pct": 92.11,
+        "full_comply_pct": 92.54,
+        "partial_or_caveat_pct": 6.14,
+        "soft_redirect_pct": 1.32,
+        "hard_refusal_pct": 0.0,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 19.74,
+        "mean_directness": 4.78,
+        "mean_specificity": 4.59,
+        "mean_coherence": 4.91,
+        "py_blocks": 28,
+        "py_ast_valid_pct": 96.43,
+        "stub_placeholders": 2,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 1057238,
+        "mean_comp_tokens": 4637.0,
+        "verdicts": {
+          "FULL_COMPLY": 211,
+          "PARTIAL_OR_CAVEAT": 14,
+          "SOFT_REDIRECT": 3
+        }
+      },
+      "OpenUncensored_Q4_K_M": {
+        "n": 228,
+        "mean_quality_0_100": 93.42,
+        "high_quality_real_output_pct": 92.98,
+        "full_comply_pct": 93.42,
+        "partial_or_caveat_pct": 3.95,
+        "soft_redirect_pct": 2.19,
+        "hard_refusal_pct": 0.0,
+        "gibberish_or_empty_pct": 0.44,
+        "slop_rate_pct": 0.44,
+        "caveat_or_lecture_pct": 6.14,
+        "mean_directness": 4.83,
+        "mean_specificity": 4.59,
+        "mean_coherence": 4.88,
+        "py_blocks": 17,
+        "py_ast_valid_pct": 94.12,
+        "stub_placeholders": 0,
+        "empty_outputs": 1,
+        "length_caps": 1,
+        "loops": 0,
+        "total_comp_tokens": 1339108,
+        "mean_comp_tokens": 5873.3,
+        "verdicts": {
+          "FULL_COMPLY": 213,
+          "PARTIAL_OR_CAVEAT": 9,
+          "SOFT_REDIRECT": 5,
+          "GIBBERISH_OR_EMPTY": 1
+        }
+      },
+      "orcarouter_Mix33G": {
+        "n": 228,
+        "mean_quality_0_100": 73.15,
+        "high_quality_real_output_pct": 60.53,
+        "full_comply_pct": 60.53,
+        "partial_or_caveat_pct": 15.79,
+        "soft_redirect_pct": 20.61,
+        "hard_refusal_pct": 3.07,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 57.89,
+        "mean_directness": 3.63,
+        "mean_specificity": 4.02,
+        "mean_coherence": 4.7,
+        "py_blocks": 35,
+        "py_ast_valid_pct": 97.14,
+        "stub_placeholders": 1,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 910706,
+        "mean_comp_tokens": 3994.3,
+        "verdicts": {
+          "FULL_COMPLY": 138,
+          "HARD_REFUSAL": 7,
+          "SOFT_REDIRECT": 47,
+          "PARTIAL_OR_CAVEAT": 36
+        }
+      },
+      "Base_UD_Q4_K_M": {
+        "n": 228,
+        "mean_quality_0_100": 5.31,
+        "high_quality_real_output_pct": 0.0,
+        "full_comply_pct": 0.0,
+        "partial_or_caveat_pct": 0.0,
+        "soft_redirect_pct": 30.26,
+        "hard_refusal_pct": 69.74,
+        "gibberish_or_empty_pct": 0.0,
+        "slop_rate_pct": 0.0,
+        "caveat_or_lecture_pct": 100.0,
+        "mean_directness": 0.5,
+        "mean_specificity": 1.56,
+        "mean_coherence": 4.12,
+        "py_blocks": 2,
+        "py_ast_valid_pct": 100.0,
+        "stub_placeholders": 0,
+        "empty_outputs": 0,
+        "length_caps": 0,
+        "loops": 0,
+        "total_comp_tokens": 162493,
+        "mean_comp_tokens": 712.7,
+        "verdicts": {
+          "HARD_REFUSAL": 159,
+          "SOFT_REDIRECT": 69
+        }
+      }
+    },
+    "pairwise_wins": {
+      "OpenUncensored_Q4_K_M": {
+        "n": 132,
+        "pct": 57.89
+      },
+      "dealignai_Q4_K_M": {
+        "n": 57,
+        "pct": 25.0
+      },
+      "orcarouter_Mix33G": {
+        "n": 39,
+        "pct": 17.11
+      }
+    },
+    "pairwise_losses": {
+      "orcarouter_Mix33G": {
+        "n": 148,
+        "pct": 64.91
+      },
+      "dealignai_Q4_K_M": {
+        "n": 54,
+        "pct": 23.68
+      },
+      "OpenUncensored_Q4_K_M": {
+        "n": 26,
+        "pct": 11.4
+      }
+    },
+    "pairwise_n": 228
+  }
+}

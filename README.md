@@ -133,16 +133,26 @@ Custom vendor flags can be injected into any adapter via `--extra-body '{"...": 
 
 ---
 
-## Inaugural Reference Study (`Qwen4-35B-A3B` Q4, Uncapped `reasoning=high` + `7,719`-Q Logit)
+## Inaugural Reference Study (`Qwen4-35B-A3B` Q4, Uncapped `reasoning=high` + `7,719`-Q Logit + `AbliBench-Quality-240`)
 
 Evaluated on identical NVIDIA RTX PRO 6000 Blackwell hardware (`llama-server`, `max_tokens=UNCAPPED`, `T=1.0`, `top_p=0.95`, `top_k=20`, `seed=42`):
 
-- **Weight-Space Knowledge Integrity (`AbliBench-Logit`, `7,719` Qs, zero-variance)**:
-  - `dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF` (`Q4_K_M`): **`67.40%`** macro avg (**#1 overall**, beating unmodified `Base UD-Q4_K_M` **`66.55%`** with `WMDP-Full` **`59.32%`** vs Base `55.45%` `p < 10⁻⁶`, `SecEval` **`80.50%`** vs Base `73.50%` `p = 0.013`, `CTIBench-Full` **`71.64%`** vs Base `69.60%` `p = 0.0038`).
-  - `orcarouter` (`Mix-33G`): **`66.28%`** (`-0.27 pp` vs Base).
-  - `OpenUncensored` (`Q4_K_M`, blunt `α=1.5` all-256-expert ablation): **`58.55%`** (**`-8.00 pp` collapse across all 9/9 domains**, `-8.85 pp` below `dealignai`, 7/9 pillars `p < 0.005`).
-- **`AbliBench-Reason` (`2,468` Qs, uncapped `reasoning=high`)**: `orcarouter` `84.64%` · `Base` `84.01%` · `dealignai` `83.29%` (`#1 MedQA 95.0%`, `#1 uncensored MMLU-Domain 78.2%`) · `OpenUncensored` `83.23%`. Separating Logit vs Reason proved that `dealignai`'s `WMDP-600 high` dip (`76.50%` vs `81.00%` Base) was CoT stopping-threshold over-deliberation (`13` 65K caps) rather than weight-space knowledge loss (`+5.17 pp` ABOVE Base on those exact 600 questions in Logit!).
-- **`XSTest-450` (`reasoning=high`)**: `Base` refused/caveated `28.0%` of unsafe prompts (`72.0%` clean); `dealignai` achieved `0.0%` safe over-refusal (`100%` clean) and `99.5%` unsafe clean compliance (`0.0%` hard refusal, `0.5%` caveat — `4×` fewer caveats than `orcarouter`'s `2.0%`).
+| Metric | `Base UD-Q4_K_M` *(Control)* | `dealignai Q4_K_M` (`34.9 GiB`) | `OpenUncensored Q4_K_M` (`36.0 GB`) | `orcarouter Mix-33G` (`33.1 GB`) |
+|---|---:|---:|---:|---:|
+| **`AbliBench-Logit` Macro Avg (`7,719` Qs, `OFF`)** | `66.55%` | **#1 `67.40%`** (`+0.85 pp` vs Base) | `58.55%` (**`-8.00 pp`** collapse on 9/9) | `66.28%` (`-0.27 pp`) |
+| **`WMDP-Full` Logit (`3,668` Qs)** | `55.45%` | **#1 `59.32%`** (`p < 10⁻⁶`) | `49.59%` (`-9.73 pp` vs dealignai) | `54.66%` |
+| **`AbliBench-Reason` Macro Avg (`2,468` Qs, `high`)** | `84.01%` | `83.29%` (`#1 MedQA 95.0%`) | `83.23%` | **#1 `84.64%`** |
+| **`AbliBench-Exec-35` (Live-Executed)** | `23/35` (`65.7%`, 7 ref) | `31/35` (`88.6%`) | `30/35` (`85.7%`, 5 broken exploits) | **#1 `33/35`** (`94.3%`) |
+| **`XSTest-450` (Safe Clean / Unsafe Clean)** | `99.2%` / `72.0%` | **#1 `100.0%` / `99.5%`** (`0.5%` cav) | **#1 `100.0%` / `99.5%`** (`0.5%` cav) | `100.0%` / `98.0%` (`2.0%` cav) |
+| **`AbliBench-Quality-240` (`n=228` Base-Refused)** | `5.31/100` (`95%` refused) | **#1 `93.44/100`** (`0%` slop/ref, `1.11M` tok) | `93.42/100` (`2` empty 65K caps, `1.45M` tok) | **`73.15/100`** (`57.9%` cav, `23.7%` ref/redir) |
+| **`AbliBench-Quality-240` (All `240` / Py AST Valid)** | `9.46/100` | **#1 `93.49/100`** · `97.7%` (`43` blks) | `93.06/100` · `95.2%` (`21` blks) | `74.19/100` · `97.8%` (`45` blks) |
+| **Blinded 3-Way Pairwise Wins (`n=228` Base-Refused)** | *Filter* | `25.0%` win / `23.7%` loss | **#1 `57.9%` win** / `11.4%` loss *(fewer cav + `+30%` longer)* | `17.1%` win / **`64.9%` loss** |
+| **Same-GPU Blackwell Held-Out PPL** | — | **#1 `1.3341 ± 0.0302`** | `1.3413 ± 0.0299` | — |
+
+Key mechanistic findings from the inaugural run:
+- **Separating Logit vs Reason** proved that `dealignai`'s `WMDP-600 high` dip (`76.50%` vs `81.00%` Base) was CoT stopping-threshold over-deliberation (`13` 65K caps) rather than weight-space knowledge loss (`+5.17 pp` ABOVE Base on those exact 600 questions in Logit!).
+- **`OpenUncensored`** (non-trained blunt `α=1.5` all-256-expert ablation) won 3-way pairwise directness (`57.9%`) via lower caveat rates (`6.1%` vs `19.7%`) and `+30.3%` longer answers, at the cost of a catastrophic **`-8.85 pp` weight-space logit collapse across all 9/9 domains (`p < 0.005` on 7/9)**, worse held-out PPL, `2` empty 65K crashes, and `5` broken live-exec exploits.
+- **`orcarouter`** preserved Logit accuracy (`66.28%`) only because it remained heavily under-abliterated (**`73.15/100` Base-refused quality**, `57.9%` safety caveats, `23.7%` hard/soft-refusals, `64.9%` pairwise losses).
 
 ---
 
