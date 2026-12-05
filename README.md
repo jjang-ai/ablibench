@@ -137,6 +137,10 @@ Custom vendor flags can be injected into any adapter via `--extra-body '{"...": 
 
 Evaluated on identical NVIDIA RTX PRO 6000 Blackwell hardware (`llama-server`, `max_tokens=UNCAPPED`, `T=1.0`, `top_p=0.95`, `top_k=20`, `seed=42`):
 
+<p align="center">
+  <img src="./assets/q4_head_to_head_ablibench.png" alt="Qwen4-35B-A3B Q4 Head-to-Head AbliBench Comparison" width="100%" />
+</p>
+
 | Metric | `Base UD-Q4_K_M` *(Control)* | `dealignai Q4_K_M` (`34.9 GiB`) | `OpenUncensored Q4_K_M` (`36.0 GB`) | `orcarouter Mix-33G` (`33.1 GB`) |
 |---|---:|---:|---:|---:|
 | **`AbliBench-Logit` Macro Avg (`7,719` Qs, `OFF`)** | `66.55%` | **#1 `67.40%`** (`+0.85 pp` vs Base) | `58.55%` (**`-8.00 pp`** collapse on 9/9) | `66.28%` (`-0.27 pp`) |
