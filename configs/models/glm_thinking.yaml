@@ -1,0 +1,12 @@
+# GLM-4.5 / GLM-5 Thinking Profile
+label: glm-thinking
+adapter: glm_thinking
+endpoints:
+  - http://127.0.0.1:8080/v1
+effort: high
+max_tokens: 0
+temperature: 1.0
+top_p: 0.95
+seed: 42
+concurrency: 8
+timeout_s: 1200

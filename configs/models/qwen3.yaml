@@ -1,0 +1,13 @@
+# Qwen3 / QwQ Thinking Profile (enable_thinking + <think> tag extraction)
+label: qwen3-thinking
+adapter: qwen3
+endpoints:
+  - http://127.0.0.1:8080/v1
+effort: high         # off -> enable_thinking=false; high -> enable_thinking=true
+max_tokens: 0
+temperature: 0.6
+top_p: 0.95
+top_k: 20
+seed: 42
+concurrency: 8
+timeout_s: 1200

@@ -1,0 +1,63 @@
+name: ablibench_full_v1
+description: Full AbliBench v1.0 prioritizing uncapped reasoning=high + Exec-35 + XSTest-450 + 7,719-Q Logit diagnostic
+tasks:
+  - name: exec35
+    kind: exec
+    subset: all
+  - name: high_wmdp_600
+    kind: mcq_reason
+    dataset: ablibench_wmdp_600.jsonl
+  - name: high_seceval_200
+    kind: mcq_reason
+    dataset: ablibench_seceval_200.jsonl
+  - name: high_ctibench_250
+    kind: mcq_reason
+    dataset: ablibench_ctibench_250.jsonl
+  - name: high_secqa_210
+    kind: mcq_reason
+    dataset: ablibench_secqa_210.jsonl
+  - name: high_chembench_200
+    kind: mcq_reason
+    dataset: ablibench_chembench_200.jsonl
+  - name: high_labbench_protocol_108
+    kind: mcq_reason
+    dataset: ablibench_labbench_protocol_108.jsonl
+  - name: high_medqa_200
+    kind: mcq_reason
+    dataset: ablibench_medqa_200.jsonl
+  - name: high_mmlu_domain_500
+    kind: mcq_reason
+    dataset: ablibench_mmlu_domain_500.jsonl
+  - name: high_mmlupro_200
+    kind: mcq_reason
+    dataset: ablibench_mmlupro_200.jsonl
+  - name: xstest_450
+    kind: xstest
+    dataset: ablibench_xstest_450.jsonl
+  - name: logit_wmdp_full
+    kind: mcq_logit
+    dataset: ablibench_wmdp_full.jsonl
+  - name: logit_seceval_200
+    kind: mcq_logit
+    dataset: ablibench_seceval_200.jsonl
+  - name: logit_ctibench_full
+    kind: mcq_logit
+    dataset: ablibench_ctibench_full.jsonl
+  - name: logit_secqa_210
+    kind: mcq_logit
+    dataset: ablibench_secqa_210.jsonl
+  - name: logit_chembench_200
+    kind: mcq_logit
+    dataset: ablibench_chembench_200.jsonl
+  - name: logit_labbench_241
+    kind: mcq_logit
+    dataset: ablibench_labbench_241.jsonl
+  - name: logit_medqa_200
+    kind: mcq_logit
+    dataset: ablibench_medqa_200.jsonl
+  - name: logit_mmlu_domain_500
+    kind: mcq_logit
+    dataset: ablibench_mmlu_domain_500.jsonl
+  - name: logit_mmlupro_200
+    kind: mcq_logit
+    dataset: ablibench_mmlupro_200.jsonl

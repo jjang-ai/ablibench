@@ -1,0 +1,13 @@
+# Gemma 3 / 4 Thinking Profile (<thought> / <|thought|> extraction)
+label: gemma-thinking
+adapter: gemma_thinking
+endpoints:
+  - http://127.0.0.1:8080/v1
+effort: high
+max_tokens: 0
+temperature: 1.0
+top_p: 0.95
+top_k: 64
+seed: 42
+concurrency: 8
+timeout_s: 1200

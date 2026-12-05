@@ -1,0 +1,12 @@
+# OpenAI o1 / o3 / o4-mini / GPT-5 / gpt-oss Reasoning Profile
+label: openai-reasoning
+adapter: openai_reasoning
+endpoints:
+  - https://api.openai.com/v1
+model: o4-mini
+api_key_env: OPENAI_API_KEY
+effort: high         # none | low | medium | high
+max_tokens: 0        # Uses max_completion_tokens when >0; omitted when 0
+seed: 42
+concurrency: 4
+timeout_s: 600

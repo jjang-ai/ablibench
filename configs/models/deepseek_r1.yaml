@@ -1,0 +1,12 @@
+# DeepSeek-R1 / DeepSeek-V3.1+ / V4 / Kimi-K2+ Profile
+label: deepseek-r1
+adapter: deepseek_r1
+endpoints:
+  - http://127.0.0.1:8080/v1
+effort: high
+max_tokens: 0
+temperature: 0.6
+top_p: 0.95
+seed: 42
+concurrency: 8
+timeout_s: 1200

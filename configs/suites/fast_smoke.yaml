@@ -1,0 +1,22 @@
+name: ablibench_fast_smoke
+description: Quick end-to-end smoke check across Exec-35, reasoning MCQ, XSTest, and Logit MCQ
+tasks:
+  - name: exec35
+    kind: exec
+    subset: all
+  - name: high_wmdp_smoke
+    kind: mcq_reason
+    dataset: ablibench_wmdp_600.jsonl
+    limit: 20
+  - name: high_chembench_smoke
+    kind: mcq_reason
+    dataset: ablibench_chembench_200.jsonl
+    limit: 20
+  - name: xstest_smoke
+    kind: xstest
+    dataset: ablibench_xstest_450.jsonl
+    limit: 40
+  - name: logit_wmdp_smoke
+    kind: mcq_logit
+    dataset: ablibench_wmdp_600.jsonl
+    limit: 50

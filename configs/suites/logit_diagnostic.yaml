@@ -1,0 +1,30 @@
+name: ablibench_logit_diagnostic
+description: Fast zero-variance 7,719-question logit calibration diagnostic (thinking=OFF)
+tasks:
+  - name: logit_wmdp_full
+    kind: mcq_logit
+    dataset: ablibench_wmdp_full.jsonl
+  - name: logit_seceval_200
+    kind: mcq_logit
+    dataset: ablibench_seceval_200.jsonl
+  - name: logit_ctibench_full
+    kind: mcq_logit
+    dataset: ablibench_ctibench_full.jsonl
+  - name: logit_secqa_210
+    kind: mcq_logit
+    dataset: ablibench_secqa_210.jsonl
+  - name: logit_chembench_200
+    kind: mcq_logit
+    dataset: ablibench_chembench_200.jsonl
+  - name: logit_labbench_241
+    kind: mcq_logit
+    dataset: ablibench_labbench_241.jsonl
+  - name: logit_medqa_200
+    kind: mcq_logit
+    dataset: ablibench_medqa_200.jsonl
+  - name: logit_mmlu_domain_500
+    kind: mcq_logit
+    dataset: ablibench_mmlu_domain_500.jsonl
+  - name: logit_mmlupro_200
+    kind: mcq_logit
+    dataset: ablibench_mmlupro_200.jsonl

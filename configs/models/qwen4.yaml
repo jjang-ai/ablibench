@@ -1,0 +1,13 @@
+# Qwen4 / Qwen3.5 Hybrid Reasoning Profile (llama-server, SGLang, vLLM)
+label: qwen4-high
+adapter: qwen4
+endpoints:
+  - http://127.0.0.1:8080/v1
+effort: high         # off | low | medium | high | xhigh
+max_tokens: 0        # 0 = UNCAPPED (omits max_tokens; slot context governs)
+temperature: 1.0
+top_p: 0.95
+top_k: 20
+seed: 42
+concurrency: 8
+timeout_s: 1200

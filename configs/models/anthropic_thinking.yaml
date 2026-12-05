@@ -1,0 +1,11 @@
+# Anthropic Claude 3.7 / 4 Thinking Profile (via OpenAI-compatible proxy)
+label: claude-thinking
+adapter: anthropic_compat
+endpoints:
+  - http://127.0.0.1:4000/v1
+model: claude-sonnet-4
+api_key_env: ANTHROPIC_API_KEY
+effort: high         # Maps to thinking.budget_tokens (low=4096, med=16384, high=32768, xhigh=64000)
+max_tokens: 40000
+concurrency: 4
+timeout_s: 600
